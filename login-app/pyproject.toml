@@ -1,0 +1,6 @@
+[project]
+name = "login-app"
+version = "0.1.0"
+description = "Desktop login and account registration application"
+requires-python = ">=3.12"
+dependencies = []
