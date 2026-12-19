@@ -2,6 +2,8 @@ import hashlib
 import hmac
 import secrets
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / "users.db"
@@ -22,8 +24,16 @@ class UserDatabase:
         self.db_path = str(db_path)
         self._init_db()
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path)
+    @contextmanager
+    def _connect(self) -> Iterator[sqlite3.Connection]:
+        # Commit on success, roll back on error, and always close the
+        # connection (otherwise Windows keeps the database file locked).
+        conn = sqlite3.connect(self.db_path)
+        try:
+            with conn:
+                yield conn
+        finally:
+            conn.close()
 
     def _init_db(self) -> None:
         with self._connect() as conn:

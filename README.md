@@ -1,47 +1,36 @@
-# Agentic Coding – Samstag-Paket
+# Agentic Coding – Samstag
 
-Hier findet ihr die Übungsprojekte für den Samstag (`corona-tool/` und `login-app/`).
-Ladet das Repository über **Code → Download ZIP** herunter und entpackt es in einen Ordner eurer Wahl.
+# ⬇️ Zuerst: ZIP herunterladen!
+
+## Oben rechts auf den grünen Button **`<> Code`** → **`Download ZIP`** klicken → ZIP **entpacken**.
 
 ---
 
-## Einrichtung (Windows, macOS, Linux)
-
-### 1. Programme installieren
-Ladet die drei Programme herunter und installiert sie:
+## 1. Programme installieren
 
 1. **VS Code** (Editor): [code.visualstudio.com/download](https://code.visualstudio.com/download)
-2. **uv** (startet die Python-Projekte, installiert Python automatisch mit): [docs.astral.sh/uv/getting-started/installation](https://docs.astral.sh/uv/getting-started/installation/)
+2. **uv** (Python & Pakete): [docs.astral.sh/uv/getting-started/installation](https://docs.astral.sh/uv/getting-started/installation/)
 3. **OpenCode** (Coding-Agent): [opencode.ai/download](https://opencode.ai/download)
 
-Danach VS Code und OpenCode öffnen.
+## 2. `opencode.json` ablegen
 
----
+Die Datei bekommt ihr von uns. In den **Downloads**-Ordner speichern, dann im Terminal:
 
-### 2. `opencode.json` ablegen
-Die Datei **`opencode.json`** bekommt ihr zu Kursbeginn von uns. Speichert sie in euren **Downloads**-Ordner und kopiert sie dann mit **einem** Befehl an die richtige Stelle:
+- **Windows (PowerShell):** `mkdir -Force ~\.config\opencode; cp ~\Downloads\opencode.json ~\.config\opencode\`
+- **macOS / Linux:** `mkdir -p ~/.config/opencode && cp ~/Downloads/opencode.json ~/.config/opencode/`
 
-- **macOS / Linux (Terminal):**
-  ```bash
-  mkdir -p ~/.config/opencode && cp ~/Downloads/opencode.json ~/.config/opencode/
-  ```
-- **Windows (PowerShell):**
-  ```powershell
-  mkdir -Force ~\.config\opencode; cp ~\Downloads\opencode.json ~\.config\opencode\
-  ```
+> `opencode.json` enthält den Kurs-API-Key: **nicht** weitergeben oder hochladen.
 
-> **Wichtig:** `opencode.json` enthält den Kurs-API-Key. Bitte **nicht** auf GitHub hochladen oder weitergeben.
+## 3. Schnelltest
 
----
-
-## Schnelltest vor dem Start
-
-Wechselt im Terminal in einen entpackten Projektordner und prüft beides:
+Im entpackten Ordner:
 
 ```bash
 cd corona-tool
 uv run main.py
+opencode
 ```
 
+Startet beides ohne Fehler, seid ihr bereit.
 
-Wenn OpenCode ohne Fehlermeldung startet, seid ihr bereit!
+**Fehler beim Installieren** (z. B. `Failed to build kiwisolver`)? → `uv python pin 3.13`, dann nochmal `uv run main.py`.
